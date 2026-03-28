@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YouTube Course Scraper - استخراج الدورات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;family=Tajawal:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .nav-link {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Animation Keyframes */
+        @keyframes delivery-flow {
+            0% { transform: translateX(120%) scaleX(-1); }
+            40% { transform: translateX(20%) scaleX(-1); }
+            50% { transform: translateX(20%) scaleX(-1); }
+            60% { transform: translateX(20%) scaleX(1); }
+            100% { transform: translateX(-120%) scaleX(1); }
+        }
+
+        @keyframes road-move {
+            from { background-position: 0 0; }
+            to { background-position: 40px 0; }
+        }
+
+        .animate-delivery {
+            animation: delivery-flow 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        .road-pattern {
+            background-image: linear-gradient(90deg, transparent 50%, #e2e2e2 50%);
+            background-size: 40px 4px;
+            animation: road-move 0.5s linear infinite;
+        }
+
+        .modal-blur {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error": "#ffffff",
+                        "secondary-container": "#d6dffe",
+                        "on-primary-fixed-variant": "#8d150a",
+                        "surface-dim": "#dadada",
+                        "on-surface-variant": "#59413d",
+                        "on-primary-fixed": "#410100",
+                        "primary-container": "#ce4533",
+                        "tertiary": "#4d5c77",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-tertiary-container": "#fefcff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffb4a8",
+                        "tertiary-container": "#667591",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#121b31",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-low": "#f3f3f3",
+                        "surface": "#f9f9f9",
+                        "background": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed-dim": "#bdc6e4",
+                        "on-tertiary-fixed-variant": "#384761",
+                        "secondary": "#555e78",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#ac2c1e",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed": "#0b1c33",
+                        "surface-tint": "#af2e20",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3d465f",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdad4",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-container": "#59627c",
+                        "secondary-fixed": "#dae2ff",
+                        "outline": "#8d706c",
+                        "on-primary-container": "#fffbff",
+                        "tertiary-fixed-dim": "#b8c7e6",
+                        "surface-bright": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#e1bfb9"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Be Vietnam Pro"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden">
+<!-- Top Navigation Bar -->
+<nav class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center flex-row-reverse">
+<!-- Brand Logo -->
+<div class="text-xl font-black text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+                YouTube Course Scraper
+            </div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-8 flex-row-reverse">
+<a class="text-primary border-b-2 border-primary pb-1 font-bold" href="#">الرئيسية</a>
+<a class="text-slate-600 hover:text-primary transition-colors" href="#">كيف يعمل</a>
+<a class="text-slate-600 hover:text-primary transition-colors" href="#">المميزات</a>
+<a class="text-slate-600 hover:text-primary transition-colors" href="#">الأسعار</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 flex-row-reverse">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold transition-all duration-300 hover:opacity-90 active:scale-95">
+                    ابدأ الآن
+                </button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">language</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">settings</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Page Content (Background) -->
+<main class="min-h-screen flex flex-col items-center justify-center p-8 bg-surface-container-low">
+<div class="text-center space-y-6 max-w-2xl">
+<h1 class="text-5xl font-black text-on-surface leading-tight">استخراج محتوى الدورات التعليمية بكل سهولة</h1>
+<p class="text-lg text-secondary leading-relaxed">حوّل أي قائمة تشغيل على يوتيوب إلى خطة دراسية منظمة في ثوانٍ معدودة. ابدأ رحلتك التعليمية اليوم مع أدواتنا الذكية.</p>
+</div>
+</main>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center bg-on-surface/20 modal-blur p-4">
+<!-- Modal Container -->
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden relative border border-outline-variant/10">
+<!-- Modal Header -->
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center flex-row-reverse">
+<h3 class="text-2xl font-bold text-primary">جاري تجهيز طلبك...</h3>
+<button class="text-secondary hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Animation Canvas -->
+<div class="relative h-80 bg-surface overflow-hidden flex flex-col justify-end">
+<!-- Background YouTube Building -->
+<div class="absolute top-12 left-12 z-10">
+<div class="relative group">
+<img alt="YouTube office" class="w-40 h-40 object-contain drop-shadow-xl" data-alt="whimsical cartoon illustration of a red building with a giant play button icon, styled as a modern digital office with soft rounded edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB51FVrBP-FBAKYQYPlHfbYqzTpAccr9JP5drk5mfTaA3Koab01ikXvicRnYYL1tjHuAClFYyol8eaQKq78-clVFNK1yGVvC7dHvhaL3WcxJvGtrJ7DaGCCfFVngZ5f5UcaAJG-LRvDU8OsFBAr2sy3l7NH2Uk9yIxhb7HmIXJvQ3pNjrySauChK_VzKzgRssgKh_ngJfbHwjN7BSYFJwHOeE1m4HmrD6bReRxj5PjqXAS0KLiOS1jjTuNrTK2k3NU-UmKlbjhwxic"/>
+<!-- Pickup Aura -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-16 h-1 w-24 h-4 bg-primary/10 blur-xl rounded-full group-hover:bg-primary/20 transition-all duration-1000"></div>
+</div>
+</div>
+<!-- Scene Decorations -->
+<div class="absolute inset-0 pointer-events-none opacity-40">
+<span class="material-symbols-outlined absolute top-10 right-20 text-4xl text-secondary/20">cloud</span>
+<span class="material-symbols-outlined absolute top-24 right-40 text-3xl text-secondary/20">cloud</span>
+<span class="material-symbols-outlined absolute bottom-24 left-1/4 text-primary/10">auto_awesome</span>
+</div>
+<!-- Delivery Path / Road -->
+<div class="relative h-20 w-full bg-surface-container-highest/50 flex items-center">
+<div class="road-pattern w-full h-1 opacity-40"></div>
+<!-- Motorcycle Animation Container -->
+<div class="absolute inset-0 flex items-center animate-delivery">
+<div class="relative">
+<img alt="Delivery person" class="w-24 h-24 object-contain" data-alt="playful cartoon character of a delivery person on a small red motorcycle with a large delivery box, vibrant flat design colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYz5e9mn9RpBxsRu9CW34Vy95Vz_b6aUpC7rkqxiVtHAKgvDzAbO0zZTjzO5sj_bKWRl7fQitlcWmGDo-SEBAytRuUM0eIdQ4Qul7-sPz2GXyx9B-8dZ-I4GQSLY7l3TABwwIvdIC3FFN-gkne76lj5UUJfXOpXALmZrpYdmlx46DiXNny0Av6T2lF8BeErAnZvCzd9EoVWl1WlnPdHrWGfBpk15Wz7OwBaxnFfoZE5WcCMluDDd15_ZdQN6kqP79O7TJX2U9E5W0"/>
+<!-- Exhaust Smoke -->
+<div class="absolute -right-4 bottom-4 flex gap-1">
+<div class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-slate-200 animate-pulse delay-75"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer Info -->
+<div class="p-8 text-center space-y-4">
+<p class="text-secondary text-lg">نقوم الآن بجمع كافة بيانات الدورة من يوتيوب وتنسيقها لك في ملف واحد جاهز.</p>
+<div class="flex items-center justify-center gap-3">
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-bounce"></span>
+<span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.4s"></span>
+</div>
+<span class="text-sm font-bold text-primary">انتظر قليلاً، المتعة ستبدأ قريباً</span>
+</div>
+<div class="pt-4">
+<button class="bg-surface-container-high text-secondary px-8 py-3 rounded-lg font-bold hover:bg-surface-container-highest transition-all duration-200">
+                        إلغاء العملية
+                    </button>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="h-1.5 w-full bg-surface-container-high">
+<div class="h-full bg-primary transition-all duration-[6000ms] ease-linear" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+<!-- Footer Component -->
+<footer class="bg-white border-t border-slate-200 mt-auto py-12">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row-reverse justify-between items-center gap-6">
+<div class="text-lg font-bold text-slate-800">YouTube Course Scraper</div>
+<div class="flex flex-row-reverse gap-8">
+<a class="text-slate-500 hover:text-primary transition-all duration-200" href="#">اتصل بنا</a>
+<a class="text-slate-500 hover:text-primary transition-all duration-200" href="#">سياسة الخصوصية</a>
+<a class="text-slate-500 hover:text-primary transition-all duration-200" href="#">شروط الخدمة</a>
+</div>
+<div class="text-slate-500 text-sm">
+                © 2024 YouTube Course Scraper. جميع الحقوق محفوظة
+            </div>
+</div>
+</footer>
+</body></html>

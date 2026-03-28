@@ -1,0 +1,49 @@
+body { font-family: 'Tajawal', sans-serif; }
+h1, h2, h3 { font-family: 'Cairo', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+@keyframes delivery-flow {
+    0% { transform: translateX(120%) scaleX(-1); }
+    40% { transform: translateX(20%) scaleX(-1); }
+    50% { transform: translateX(20%) scaleX(-1); }
+    60% { transform: translateX(20%) scaleX(1); }
+    100% { transform: translateX(-120%) scaleX(1); }
+}
+
+@keyframes road-move {
+    from { background-position: 0 0; }
+    to { background-position: 40px 0; }
+}
+
+.animate-delivery {
+    animation: delivery-flow 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.road-pattern {
+    background-image: linear-gradient(90deg, transparent 50%, #e2e2e2 50%);
+    background-size: 40px 4px;
+    animation: road-move 0.5s linear infinite;
+}
+
+.modal-blur {
+    backdrop-filter: blur(8px);
+}
+
+.glass-card { 
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(20px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.primary-gradient { 
+    background: linear-gradient(135deg, #ac2c1e 0%, #ce4533 100%); 
+}
+
+/* Card Design Classes */
+.badge-lesson { background-color: #d63f31; color: white; }
+.badge-duration { background-color: #2b2b2b; color: white; }
+.badge-category { background-color: #fae6e4; color: #cc3628; }
+.text-views { color: #9ca3af; }
+.card-title { color: #121625; }
+.channel-text { color: #7b849c; }
+.icon-person { font-size: 16px; margin-right: 4px; }

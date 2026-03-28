@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YouTube Course Scraper | أداة جمع الدورات التعليمية</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#121b31",
+              "surface-tint": "#af2e20",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#bdc6e4",
+              "inverse-surface": "#2f3131",
+              "on-tertiary-fixed": "#0b1c33",
+              "secondary-fixed": "#dae2ff",
+              "secondary-container": "#d6dffe",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#fefcff",
+              "surface": "#f9f9f9",
+              "tertiary-fixed": "#d6e3ff",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed-variant": "#8d150a",
+              "outline": "#8d706c",
+              "primary-fixed": "#ffdad4",
+              "on-secondary-container": "#59627c",
+              "on-primary-fixed": "#410100",
+              "on-surface": "#1a1c1c",
+              "outline-variant": "#e1bfb9",
+              "error-container": "#ffdad6",
+              "background": "#f9f9f9",
+              "surface-container-highest": "#e2e2e2",
+              "primary": "#ac2c1e",
+              "on-primary-container": "#fffbff",
+              "on-background": "#1a1c1c",
+              "primary-fixed-dim": "#ffb4a8",
+              "on-primary": "#ffffff",
+              "on-surface-variant": "#59413d",
+              "surface-container-low": "#f3f3f3",
+              "inverse-primary": "#ffb4a8",
+              "on-error-container": "#93000a",
+              "tertiary-container": "#667591",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "inverse-on-surface": "#f1f1f1",
+              "surface-container": "#eeeeee",
+              "on-secondary-fixed-variant": "#3d465f",
+              "on-tertiary-fixed-variant": "#384761",
+              "primary-container": "#ce4533",
+              "error": "#ba1a1a",
+              "tertiary": "#4d5c77",
+              "surface-variant": "#e2e2e2",
+              "surface-dim": "#dadada",
+              "secondary": "#555e78",
+              "surface-bright": "#f9f9f9",
+              "tertiary-fixed-dim": "#b8c7e6"
+            },
+            fontFamily: {
+              "headline": ["Cairo", "sans-serif"],
+              "body": ["Tajawal", "sans-serif"],
+              "label": ["Tajawal", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; }
+        h1, h2, h3 { font-family: 'Cairo', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .primary-gradient { background: linear-gradient(135deg, #ac2c1e 0%, #ce4533 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md docked full-width top-0 sticky z-50 shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto flex-row-reverse">
+<!-- Brand Logo -->
+<div class="text-xl font-black text-[#ac2c1e] flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="smart_display">smart_display</span>
+                YouTube Course Scraper
+            </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex flex-row-reverse items-center gap-8">
+<a class="text-[#ac2c1e] border-b-2 border-[#ac2c1e] pb-1 font-bold" href="#">الرئيسية</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#ac2c1e] transition-colors" href="#">كيف يعمل</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#ac2c1e] transition-colors" href="#">المميزات</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-[#ac2c1e] transition-colors" href="#">الأسعار</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 flex-row-reverse">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold hover:scale-95 transition-all duration-150">ابدأ الآن</button>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#ac2c1e] transition-all" data-icon="language">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#ac2c1e] transition-all" data-icon="settings">settings</span>
+</div>
+</div>
+</nav>
+</header>
+<!-- Hero Section -->
+<section class="relative bg-on-secondary-fixed pt-20 pb-40 overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-secondary rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+<h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">جمع الدورات التعليمية من يوتيوب</h1>
+<p class="text-xl text-secondary-fixed-dim max-w-2xl mx-auto mb-12">
+                أدخل التصنيفات واضغط ابدأ - النظام سيجمع الدورات تلقائياً باستخدام الذكاء الاصطناعي لتقديم أفضل المحتوى التعليمي المنظم.
+            </p>
+</div>
+</section>
+<!-- Main Scraper Card -->
+<section class="max-w-5xl mx-auto px-6 -mt-24 relative z-20">
+<div class="bg-surface-container-lowest rounded-2xl shadow-2xl p-8 md:p-10 border border-outline-variant/10">
+<div class="grid md:grid-cols-4 gap-8">
+<div class="md:col-span-3 space-y-4">
+<label class="block font-bold text-on-surface text-lg">أدخل التصنيفات (كل تصنيف في سطر جديد)</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl p-6 text-lg focus:ring-2 focus:ring-primary/30 transition-all text-right" placeholder="التسويق
+البرمجة
+الجرافيكس
+الهندسة
+إدارة الأعمال" rows="5">التسويق
+البرمجة
+الجرافيكس
+الهندسة
+إدارة الأعمال</textarea>
+</div>
+<div class="flex flex-col justify-end gap-4">
+<button class="primary-gradient text-white py-4 rounded-xl font-bold text-xl shadow-lg hover:shadow-primary/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+                        ابدأ الجمع
+                    </button>
+<button class="bg-surface-container-low text-on-surface-variant py-4 rounded-xl font-bold text-xl border border-outline-variant hover:bg-surface-container-high active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="stop" data-weight="fill">stop</span>
+                        إيقاف
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Section -->
+<main class="max-w-7xl mx-auto px-6 py-20">
+<!-- Results Header -->
+<div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+<div class="text-right">
+<h2 class="text-3xl font-bold text-on-surface mb-2">الدورات المكتشفة</h2>
+<p class="text-secondary font-medium">تم العثور على <span class="text-primary font-bold">127</span> دورة في <span class="text-primary font-bold">5</span> تصنيفات</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-3 flex-row-reverse">
+<button class="px-6 py-2 rounded-full font-bold bg-primary text-on-primary shadow-md transition-all">الكل (127)</button>
+<button class="px-6 py-2 rounded-full font-bold bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all">التسويق (32)</button>
+<button class="px-6 py-2 rounded-full font-bold bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all">البرمجة (45)</button>
+<button class="px-6 py-2 rounded-full font-bold bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all">الجرافيكس (30)</button>
+<button class="px-6 py-2 rounded-full font-bold bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all">الهندسة (20)</button>
+<button class="px-6 py-2 rounded-full font-bold bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all opacity-50">إدارة الأعمال (0)</button>
+</div>
+</div>
+<!-- Course Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern digital marketing agency workplace with laptops and analytics screens in soft natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxLaqPIT6atsQ8ab_60r4X2Pe6YVRdGg5urcX5489u4YOzFiApT6NQgly3100tC3XHjvWjPKSwdYU724fwzFxst3QqR9CJVaYlXI3LmW93CcxOqOpTXeJMORwmK8y5Arwh1o_3TRmlWBY_wFNzK4_4tiMIwOcn1gBcdxaDYbYsMNlVp9Iw4na_gBTV6u493s8OSvfUQ6h7af26JUR-xHYtJD8QVTEm5hZdqjYPnEwjp2oCufKaqIGuX5bBco4wYceC0XOvpcOzK9Y"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">18 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">3 ساعات 25 دقيقة</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">التسويق</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">دورة التسويق الرقمي الشاملة - من الصفر إلى الاحتراف</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">أحمد محمد</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Clean minimal laptop screen displaying code with a cup of coffee on a wooden desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1PwXbiBsXpaRKZH_2FSq5xeALypAgxnaIv9_QHLL5mDyD8vf6dRDMJXf6WV7jlPpyx5-aLY3Me4pR8qCOE1_dNlBMFWwgCxaZpQPTEKJFWsSNfP3OHan_EA_JUM-VoVHqaJrRh0G2UKMLAv341WK82TegpADHj0-OohWMEG3gNCqyhkdrbFJNm7q3MWcFpH3JcCYpuJkGQbj8dlG1LDlg7gEE8pA8_Omu9VH2r4lLLzTdrrTEdSh0WlZo3hNsiDUEJdNzDIaWpCU"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">42 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">12 ساعة 10 دقائق</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">البرمجة</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">أساسيات لغة بايثون للذكاء الاصطناعي</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">سارة علي</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of a designer stylus drawing on a digital tablet with vibrant color palettes on screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAawPN9rYIIsmCVXwoNhuKKr0wJcid0IpF4qyf2obvKB6G-fF8cKvXsklAZoJNURDGgpcxzRCu_bTGnueV2IekCef9i-hZGi6VPWzEw-IK7_jlo7APNkEuJCyws4CZGXIiBmlFbc3yygZn02M0LSVayKiRbmPbGS_Ejvt5xeFkItEimpMY0___3aX6LGzrNzy2l-uBpvA-oEzDHRbuz9NA5VHP6f_e7EF4JNNsRkSNcGeXhSFpTshjBYb3Qmtwu0QckPY8tRqvOHDk"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">25 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">5 ساعات 40 دقيقة</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">الجرافيكس</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">تصميم تجربة المستخدم UX من البداية</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">ياسر خالد</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 (Repeat Pattern) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Engineer working on high-tech circuitry and mechanical parts in a bright laboratory setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGU0Ewid4_5n9V9sYThGBYPicC_fb7_imMPgKagfr8QCJmuCIE2ioMFxDDImXrLs0KipyO5MMdPbGEoMiSbcbF7liPRXmvmM5hicR90MDsBS_xm0CpFGVK8iQwZQEBgw1472p051fsV2RElN_CW4nKaiYXV3VKKSWbZ4CyhxBLyMH0_56VjP1vG_jPFpgOI_Y0EwcJCw360vWU7GanhG9-Jqb4kb_eVGFozUWS7h8bcbgTU8A3iRQmOgpd8fNG73oDV6P2V8XvUf0"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">30 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">8 ساعات</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">الهندسة</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">مقدمة في هندسة الروبوتات والتحكم الآلي</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">خالد العتيبي</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Cards to fill grid -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dynamic data dashboard showing growth charts and financial indicators on a glowing monitor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTR0j6hvnA9lnt4UsE8VWu4fA5ziaqLtVEDSXRX_lUiKyonDvEdZzcg7yEI8aa82WEB_Kf0DT_ddasZdd7xJlMnOuSYa6RJTW8WdPZQWmLzkFsA9sbnrZxqRZ7_ODwgnSW7Vhs4QpHoEYi-etlZOCJAks-DmRtA6WCgNA3-FUijr_vzMRj7VyrfkEd4ZBNWum6j7GE1tB1RbOT-5Mq3dVgFRMGTF5GqWwbfNkezGRubOzCuGGL2GHtcn72npwjmHDV9jB3Tx04QME"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">22 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">4 ساعات 15 دقيقة</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">التسويق</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">احتراف إعلانات فيسبوك وانستجرام</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">ليلى حسن</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern high performance computer setup with multiple monitors for programming at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQX6LuiltcQOMmSsjjS0X0EIc8prAcOTgB1HA0Rm61OBEBc4_w8STDqai72jBQZkvnwUqn2Xzti6HA6QHzK3P6bfKqsySVzxwRNMcRTe5quhgcolCfelOUoQIvQb8kk9AwKS4s5cWcz3EmdHqyuim6Ue-JSSOqZgo97_9jGooLnwRYD5S6sD_tQMJ-UZgjJpwp24Z446Mj8SxmOMl29CrGrt39NmNAwLJbWPswZD31BmT5SwrEAWmuSEm80xmoBC_OxE4bMuF--us"/>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">50 درس</div>
+<div class="absolute bottom-3 left-3 bg-primary/90 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-bold">15 ساعة 30 دقيقة</div>
+</div>
+<div class="p-6 flex-grow flex flex-col text-right">
+<span class="text-primary font-bold text-xs mb-3 block">البرمجة</span>
+<h3 class="text-xl font-bold text-on-surface mb-4 leading-relaxed group-hover:text-primary transition-colors">تطوير تطبيقات الويب باستخدام React و Node.js</h3>
+<div class="mt-auto pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<span class="text-sm font-medium text-secondary">عمر إبراهيم</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-2 flex-row-reverse">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-secondary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-primary text-on-primary font-bold shadow-md">1</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant font-bold hover:bg-surface-container-high transition-all">2</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant font-bold hover:bg-surface-container-high transition-all">3</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant font-bold hover:bg-surface-container-high transition-all">4</button>
+<span class="px-2 text-secondary">...</span>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-on-surface-variant font-bold hover:bg-surface-container-high transition-all">11</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container-low text-secondary hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f9f9f9] dark:bg-slate-950 full-width py-12 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row-reverse justify-between items-center gap-6">
+<div class="text-lg font-bold text-slate-800 dark:text-slate-200">YouTube Course Scraper</div>
+<div class="flex gap-8 text-slate-500 dark:text-slate-400">
+<a class="hover:text-[#ac2c1e] transition-all duration-200" href="#">اتصل بنا</a>
+<a class="hover:text-[#ac2c1e] transition-all duration-200" href="#">سياسة الخصوصية</a>
+<a class="hover:text-[#ac2c1e] transition-all duration-200" href="#">شروط الخدمة</a>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-body">
+                © 2024 YouTube Course Scraper. جميع الحقوق محفوظة
+            </p>
+</div>
+</footer>
+</body></html>
