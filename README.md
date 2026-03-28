@@ -4,7 +4,7 @@
 A modern Laravel 12 application designed to aggregate, organize, and present high-quality educational YouTube playlists. The system utilizes Google's Gemini AI to dynamically generate relevant playlist titles based on provided user categories, and interfaces with the YouTube Data API v3 to scrape the structured playlist metadata.
 
 ## Features
-- **AI-Generated Titles**: Integrates with Gemini 1.5 Flash to automatically suggest relevant course titles per broad category (e.g., "Web Development" -> "Advanced Laravel Masterclass").
+- **AI-Generated Titles**: Integrates with Gemini 2.5 Flash to automatically suggest relevant course titles per broad category (e.g., "Web Development" -> "Advanced Laravel Masterclass").
 - **YouTube API Integration**: Automatically fetches playlist metadata (Title, Description, Channel Name, Thumbnail) via the YouTube Data API v3.
 - **Background Processing & Queues**: Employs robust database-driven queue jobs to execute the scraping workflow asynchronously, completely eliminating HTTP timeout issues during bulk fetches.
 - **Smart Deduplication**: Utilizes Laravel's `updateOrCreate` logic keyed by the unique `playlist_id` to strictly prevent any duplicate records in the database.
