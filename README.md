@@ -21,8 +21,8 @@ Ensure your local environment meets the following baseline requirements:
 ## Setup Instructions
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd youtupe_course_scraper
+   git clone https://github.com/AbdelrhmanNoby/youtube-course-scraper.git
+   cd youtube-course-scraper
    ```
 2. **Install Dependencies**:
    ```bash
